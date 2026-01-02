@@ -1,0 +1,65 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <h1 class="display-4 mb-4">About Me</h1>
+      
+      <div class="mb-5">
+        <p class="lead">
+          I'm a passionate full-stack developer with experience building web applications 
+          using modern technologies. I love solving complex problems and creating intuitive 
+          user experiences.
+        </p>
+        <p>
+          My journey in software development started [describe your journey here]. 
+          Since then, I've worked on various projects ranging from [describe project types].
+        </p>
+      </div>
+      
+      <!-- Skills Section -->
+      <% if @skills.any? %>
+        <h2 class="mb-4">Skills</h2>
+        <% @skills.each do |category, skills| %>
+          <div class="mb-4">
+            <h4 class="text-muted mb-3"><%= category %></h4>
+            <div class="row">
+              <% skills.each do |skill| %>
+                <div class="col-md-6 mb-3">
+                  <div class="d-flex justify-content-between mb-1">
+                    <span><%= skill.name %></span>
+                    <span class="text-muted"><%= skill.proficiency %>%</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" role="progressbar" 
+                         style="width: <%= skill.proficiency %>%" 
+                         aria-valuenow="<%= skill.proficiency %>" 
+                         aria-valuemin="0" 
+                         aria-valuemax="100">
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+      
+      <!-- Experience Section -->
+      <% if @experiences.any? %>
+        <h2 class="mt-5 mb-4">Experience</h2>
+        <% @experiences.each do |experience| %>
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title"><%= experience.title %></h5>
+              <h6 class="card-subtitle mb-2 text-muted">
+                <%= experience.company %> • 
+                <%= experience.start_date.strftime("%b %Y") %> - 
+                <%= experience.current ? "Present" : experience.end_date&.strftime("%b %Y") %>
+              </h6>
+              <p class="card-text"><%= simple_format(experience.description) %></p>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<%= form_with(model: [:admin, project], local: true) do |form| %>
+  <% if project.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(project.errors.count, "error") %> prohibited this project from being saved:</h4>
+      <ul>
+        <% project.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, class: "form-label" %>
+    <%= form.text_area :description, rows: 5, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :technologies, class: "form-label" %>
+    <%= form.text_field :technologies, class: "form-control", placeholder: "e.g., Rails, PostgreSQL, Bootstrap" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :github_url, "GitHub URL", class: "form-label" %>
+    <%= form.url_field :github_url, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :live_url, "Live URL", class: "form-label" %>
+    <%= form.url_field :live_url, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :image_url, "Image URL", class: "form-label" %>
+    <%= form.url_field :image_url, class: "form-control" %>
+  </div>
+
+  <div class="mb-3 form-check">
+    <%= form.check_box :featured, class: "form-check-input" %>
+    <%= form.label :featured, "Featured Project", class: "form-check-label" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Admin - Portfolio</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <%= render "shared/navbar" %>
+    
+    <div class="container-fluid mt-4">
+      <div class="row">
+        <nav class="col-md-2 d-md-block bg-light sidebar">
+          <div class="position-sticky pt-3">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <%= link_to "Dashboard", admin_root_path, class: "nav-link" %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "Projects", admin_projects_path, class: "nav-link" %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "Skills", admin_skills_path, class: "nav-link" %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "Experience", admin_experiences_path, class: "nav-link" %>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <main class="col-md-10 ms-sm-auto px-md-4">
+          <% if notice.present? %>
+            <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+              <%= notice %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          <% end %>
+          
+          <%= yield %>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

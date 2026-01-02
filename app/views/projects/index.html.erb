@@ -1,0 +1,55 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="display-4 text-center mb-5">My Projects</h1>
+    </div>
+  </div>
+  
+  <div class="row">
+    <% @projects.each do |project| %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <% if project.image_url.present? %>
+            <%= image_tag project.image_url, class: "card-img-top", alt: project.title %>
+          <% else %>
+            <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+              <span class="text-white">No Image</span>
+            </div>
+          <% end %>
+          
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title"><%= project.title %></h5>
+            <p class="card-text flex-grow-1"><%= truncate(project.description, length: 150) %></p>
+            
+            <% if project.technologies.present? %>
+              <p class="text-muted small"><strong>Technologies:</strong> <%= project.technologies %></p>
+            <% end %>
+            
+            <div class="mt-auto">
+              <%= link_to "View Details", project_path(project), class: "btn btn-primary btn-sm" %>
+              
+              <% if project.github_url.present? %>
+                <%= link_to "GitHub", project.github_url, class: "btn btn-outline-secondary btn-sm", target: "_blank" %>
+              <% end %>
+              
+              <% if project.live_url.present? %>
+                <%= link_to "Live Demo", project.live_url, class: "btn btn-outline-success btn-sm", target: "_blank" %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  
+  <% if @projects.empty? %>
+    <div class="row">
+      <div class="col-12">
+        <div class="alert alert-info text-center">
+          <h4>No projects yet!</h4>
+          <p>Check back soon to see my work.</p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

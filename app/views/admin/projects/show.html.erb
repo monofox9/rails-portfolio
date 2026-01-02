@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2"><%= @project.title %></h1>
+  <div>
+    <%= link_to "Edit", edit_admin_project_path(@project), class: "btn btn-warning" %>
+    <%= link_to "Back", admin_projects_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <% if @project.image_url.present? %>
+      <img src="<%= @project.image_url %>" class="img-fluid mb-3" alt="<%= @project.title %>">
+    <% end %>
+    
+    <h4>Description</h4>
+    <p><%= simple_format(@project.description) %></p>
+    
+    <h4>Technologies</h4>
+    <p><%= @project.technologies %></p>
+  </div>
+  
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Details</h5>
+        
+        <p><strong>Featured:</strong> <%= @project.featured ? "Yes" : "No" %></p>
+        
+        <% if @project.github_url.present? %>
+          <p><strong>GitHub:</strong><br>
+          <%= link_to @project.github_url, @project.github_url, target: "_blank" %></p>
+        <% end %>
+        
+        <% if @project.live_url.present? %>
+          <p><strong>Live URL:</strong><br>
+          <%= link_to @project.live_url, @project.live_url, target: "_blank" %></p>
+        <% end %>
+        
+        <p><strong>Created:</strong> <%= @project.created_at.strftime("%B %d, %Y") %></p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="container mt-5">
+  <!-- Hero Section -->
+  <div class="row">
+    <div class="col-lg-8 mx-auto text-center">
+      <h1 class="display-3 fw-bold">Hi, I'm [Your Name]</h1>
+      <p class="lead text-muted mb-4">Full Stack Developer</p>
+      <p class="fs-5 mb-4">
+        I build modern web applications using Ruby on Rails, JavaScript, and more. 
+        Passionate about creating clean, efficient code and exceptional user experiences.
+      </p>
+      <%= link_to "View My Work", projects_path, class: "btn btn-primary btn-lg me-2" %>
+      <%= link_to "About Me", about_path, class: "btn btn-outline-secondary btn-lg" %>
+    </div>
+  </div>
+  
+  <!-- Featured Projects Section -->
+  <% if @featured_projects.any? %>
+    <div class="row mt-5 pt-5">
+      <div class="col-12">
+        <h2 class="text-center mb-5">Featured Projects</h2>
+      </div>
+    </div>
+    
+    <div class="row">
+      <% @featured_projects.each do |project| %>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <% if project.image_url.present? %>
+              <%= image_tag project.image_url, class: "card-img-top", alt: project.title %>
+            <% else %>
+              <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                <span class="text-muted">No Image</span>
+              </div>
+            <% end %>
+            
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title"><%= project.title %></h5>
+              <p class="card-text flex-grow-1"><%= truncate(project.description, length: 120) %></p>
+              <% if project.technologies.present? %>
+                <p class="text-muted small mb-3"><%= project.technologies %></p>
+              <% end %>
+              <%= link_to "View Details", project_path(project), class: "btn btn-outline-primary mt-auto" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    
+    <div class="row mt-4">
+      <div class="col-12 text-center">
+        <%= link_to "See All Projects →", projects_path, class: "btn btn-lg btn-primary" %>
+      </div>
+    </div>
+  <% end %>
+</div>

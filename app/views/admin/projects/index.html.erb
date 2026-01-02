@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">Projects</h1>
+  <%= link_to "New Project", new_admin_project_path, class: "btn btn-primary" %>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Technologies</th>
+        <th>Featured</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @projects.each do |project| %>
+        <tr>
+          <td><%= project.title %></td>
+          <td><%= project.technologies %></td>
+          <td>
+            <% if project.featured %>
+              <span class="badge bg-success">Featured</span>
+            <% end %>
+          </td>
+          <td>
+            <%= link_to "View", admin_project_path(project), class: "btn btn-sm btn-info" %>
+            <%= link_to "Edit", edit_admin_project_path(project), class: "btn btn-sm btn-warning" %>
+            <%= button_to "Delete", admin_project_path(project), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<% if @projects.empty? %>
+  <div class="alert alert-info">
+    No projects yet. <%= link_to "Create your first project", new_admin_project_path %>.
+  </div>
+<% end %>
